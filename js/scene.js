@@ -597,14 +597,12 @@ function tick() {
     discUniforms.dissolveFactor.value = discState.dissolve;
   }
   discUniforms.time.value = 0.002 * now;
-  if (DL.loadingComplete) { /* don't burn GPU under the loader; poster img covers until first frame */
-    renderer.setClearColor(0xffffff, 0);
-    renderFrame();
-    if (firstFrame) {
-      firstFrame = false;
-      var img = host.querySelector('img');
-      if (img) img.style.display = 'none';
-    }
+  renderer.setClearColor(0xffffff, 0);
+  renderFrame();
+  if (firstFrame) {
+    firstFrame = false;
+    var img = host.querySelector('img');
+    if (img) img.style.display = 'none';
   }
 }
 tick();
